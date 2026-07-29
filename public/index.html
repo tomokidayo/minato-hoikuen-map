@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <!-- viewport: スマホ表示時に画面幅に合わせてレンダリングさせる設定 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>港区保育園 空き状況マップ</title>
+  <!-- Leaflet の CSS: マップ・ポップアップ・ズームボタンなどのスタイルが含まれる -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <!-- アプリ独自のスタイル(Leaflet の後に読み込んで上書きできるようにする) -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- #app 全体を flex コンテナにして、header/controls/map を縦に並べる -->
+  <div id="app">
+
+    <!-- ヘッダー: タイトルとデータ日付 -->
+    <header id="header">
+      <h1>港区保育園 空き状況マップ</h1>
+      <span id="data-date">空き状況: 2026年7月16日時点</span>
+    </header>
+
+    <!-- コントロールバー: 年齢・地区フィルター / 凡例 / 件数バッジ -->
+    <div id="controls">
+
+      <!-- 年齢フィルター -->
+      <!-- data-age 属性の値を map.js が読み取って selectedAge に設定する -->
+      <div class="control-group">
+        <label>年齢</label>
+        <div class="btn-group" id="age-buttons">
+          <button class="btn-age active" data-age="0">0歳</button>
+          <button class="btn-age" data-age="1">1歳</button>
+          <button class="btn-age" data-age="2">2歳</button>
+          <button class="btn-age" data-age="3">3歳</button>
+          <button class="btn-age" data-age="4">4歳</button>
+          <button class="btn-age" data-age="5">5歳</button>
+        </div>
+      </div>
+
+      <!-- 地区フィルター -->
+      <!-- data-district 属性の値が GeoJSON の '地区名' フィールドと対応している -->
+      <!-- 'all' の場合は全件表示 -->
+      <div class="control-group">
+        <label>地区</label>
+        <div class="btn-group" id="district-buttons">
+          <button class="btn-district active" data-district="all">全て</button>
+          <button class="btn-district" data-district="芝地区">芝</button>
+          <button class="btn-district" data-district="麻布地区">麻布</button>
+          <button class="btn-district" data-district="赤坂地区">赤坂</button>
+          <button class="btn-district" data-district="高輪地区">高輪</button>
+          <button class="btn-district" data-district="芝浦港南地区">芝浦港南</button>
+        </div>
+      </div>
+
+      <!-- 凡例: ピン色の意味を説明 -->
+      <div id="legend">
+        <span class="legend-item"><span class="dot green"></span>空きあり</span>
+        <span class="legend-item"><span class="dot gray"></span>満員</span>
+      </div>
+
+      <!-- 件数バッジ: map.js が renderMarkers() のたびにテキストを書き換える -->
+      <div id="count-badge"></div>
+    </div>
+
+    <!-- 地図の描画先: Leaflet が id="map" を探して地図を挿入する -->
+    <!-- 高さは CSS で flex: 1 を指定して残り領域を全て使う -->
+    <div id="map"></div>
+  </div>
+
+  <!-- Leaflet の JS: CDN から読み込み(バンドルツール不要) -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <!-- アプリのメインロジック(Leaflet の後に読み込む) -->
+  <script src="map.js"></script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+/* リセット: ブラウザ既定の余白をゼロに。box-sizing: border-box でパディングを幅に含める */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  /* 日本語フォントのフォールバックチェーン: Mac → Windows → 汎用 の順 */
+  font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif;
+}
+
+/* #app を縦方向の flex コンテナにして画面全体を使う */
+#app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh; /* ビューポート高さ全体 */
+}
+
+/* ---- ヘッダー ---- */
+#header {
+  background: #1e40af;
+  color: white;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0; /* コンテンツが増えても縮まないよう固定 */
+}
+
+#header h1 { font-size: 16px; font-weight: bold; }
+#data-date  { font-size: 12px; opacity: 0.75; }
+
+/* ---- コントロールバー ---- */
+#controls {
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap; /* 画面が狭いときはボタンを折り返す */
+  flex-shrink: 0;  /* ヘッダー同様、縮まないよう固定 */
+}
+
+.control-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.control-group label {
+  font-size: 12px;
+  color: #64748b;
+  white-space: nowrap; /* 「年齢」「地区」ラベルが折り返されないよう */
+}
+
+.btn-group { display: flex; gap: 4px; flex-wrap: wrap; }
+
+/* 年齢・地区ボタンの共通スタイル */
+.btn-age,
+.btn-district {
+  padding: 4px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  background: white;
+  cursor: pointer;
+  font-size: 13px;
+  color: #334155;
+  /* ホバー・選択時の色変化を滑らかに */
+  transition: background 0.1s, color 0.1s, border-color 0.1s;
+}
+
+/* ホバー時: 薄い色をのせて反応を示す */
+.btn-age:hover     { background: #eff6ff; }
+.btn-district:hover { background: #f0fdfa; }
+
+/* active(選択中)状態: 年齢=青、地区=緑で区別 */
+.btn-age.active      { background: #1e40af; color: white; border-color: #1e40af; }
+.btn-district.active { background: #0f766e; color: white; border-color: #0f766e; }
+
+/* ---- 凡例 & 件数バッジ ---- */
+#legend {
+  display: flex;
+  gap: 12px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: #475569;
+}
+
+/* 凡例の色丸: 地図上の CircleMarker に合わせた見た目 */
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid white;           /* 白い枠線(CircleMarker の color: '#fff' に対応) */
+  box-shadow: 0 0 0 1px #94a3b8;    /* 外側にグレーのリング */
+  flex-shrink: 0;
+}
+
+.dot.green { background: #22c55e; box-shadow: 0 0 0 1px #16a34a; }
+.dot.gray  { background: #94a3b8; }
+
+/* margin-left: auto で右端に押し出す */
+#count-badge {
+  font-size: 12px;
+  color: #475569;
+  margin-left: auto;
+}
+
+/* ---- 地図エリア ---- */
+/* flex: 1 で残り高さを全て地図に割り当てる */
+#map { flex: 1; }
+
+/* ---- ポップアップ内スタイル ---- */
+/* Leaflet がポップアップ内に innerHTML として挿入するため、ここで見た目を定義 */
+
+.popup h3 {
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 4px;
+  color: #1e293b;
+}
+
+.popup .shurui {
+  font-size: 11px;
+  color: #64748b;
+  margin-bottom: 4px;
+}
+
+.popup .address {
+  font-size: 12px;
+  color: #334155;
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+/* 年齢別空き状況テーブル */
+.vacancy-table {
+  width: 100%;
+  border-collapse: collapse; /* セル間の隙間をなくす */
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.vacancy-table th {
+  background: #f1f5f9;
+  padding: 4px 8px;
+  text-align: center;
+  font-weight: normal;
+  font-size: 11px;
+  color: #64748b;
+}
+
+.vacancy-table td {
+  padding: 3px 8px;
+  text-align: center;
+  border-top: 1px solid #f1f5f9;
+}
+
+/* 空き人数のセル: 空きあり=緑の太字、満員=グレー */
+.vacancy-table .available { color: #16a34a; font-weight: bold; }
+.vacancy-table .full      { color: #94a3b8; }
+
+.popup .bikou {
+  font-size: 11px;
+  color: #64748b;
+  line-height: 1.4;
+}
